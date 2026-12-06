@@ -103,10 +103,5 @@ footer{max-width:1040px;margin:0 auto;padding:40px 24px 60px;border-top:1px soli
 <article class="yazi" id="y33"><div class="metin"><p>Yaşam labirentinde, mütemadiyen aynı heves ve ısrarla yolunu bulmaya çalışabilenlere günaydın! Her denemede aynı adımlarla farklı yerlerden geçtiğine inanarak kayboluş döngüsünde oyalananlara da günaydın...</p></div><p class="meta"><a href="#y33" aria-label="Bu yazının bağlantısı">18 Eylül 2023</a></p></article>
 </main>
 <footer><span>© 2026 Murat Hacıfazlıoğlu · İzmir</span><span style="display:flex;gap:20px"><a href="https://www.instagram.com/murat_hacifazlioglu/">Instagram</a><a href="/">Ana sayfa</a></span></footer>
-<button id="calar" type="button" aria-label="Hüzünler Geldi Bana şarkısını çal" style="position: fixed; right: 20px; bottom: 20px; z-index: 50; display: flex; align-items: center; gap: 10px; padding: 10px 18px 10px 14px; border: 0; border-radius: 999px; background: #111; color: #f4f4f2; font-family: Inter, sans-serif; font-size: 13px; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.18)"><span id="calar-ikon" style="display: inline-block; width: 14px; text-align: center">▶</span><span>Hüzünler Geldi Bana</span></button>
-<audio id="calar-ses" src="/huzunler-geldi-bana%20bana.mp3" preload="none"></audio>
-<script>
-(function(){var b=document.getElementById("calar"),a=document.getElementById("calar-ses"),i=document.getElementById("calar-ikon");if(!b||!a)return;a.volume=0.5;function s(p){i.textContent=p?"❚❚":"▶";b.setAttribute("aria-label",(p?"Durdur: ":"Çal: ")+"Hüzünler Geldi Bana");}b.addEventListener("click",function(){if(a.paused){a.play().then(function(){s(true);}).catch(function(){s(false);});}else{a.pause();s(false);}});a.addEventListener("ended",function(){s(false);});})();
-</script>
 </body>
 </html>
