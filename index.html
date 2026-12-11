@@ -36,22 +36,37 @@ html{scroll-behavior:smooth}
 <div style="flex: 1 1 280px; max-width: 360px; aspect-ratio: 4 / 5; overflow: hidden"><img src="DSC_4126.jpg" alt="Murat Hacıfazlıoğlu" style="width: 100%; height: 100%; object-fit: cover; object-position: 49% 50%; display: block; filter: grayscale(1) contrast(1.12)"></div>
 </header>
 <section id="gunun-sozu" style="display: none; max-width: 1040px; margin: 0 auto; padding: 64px 24px; border-top: 1px solid #d6d6d2">
-<p style="margin: 0 0 18px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #5a5a56">Haftanın sözü</p>
+<p style="margin: 0 0 18px; font-size: 12px; letter-spacing: .18em; color: #5a5a56">SÜZÜLENLER &amp; BİRİKİNTİLER</p>
+<p id="gs-baslik" style="display: none; margin: 0 0 10px; font-size: 12px; letter-spacing: .12em; color: #8a8a84"></p>
 <blockquote id="gs-metin" style="margin: 0; max-width: 780px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(26px, 4vw, 34px); line-height: 1.3; white-space: pre-line"></blockquote>
 <p style="margin: 22px 0 0; font-size: 14px"><a id="gs-bag" href="/aforozmalar-ii/" style="color: #5a5a56; text-decoration: none">Aforozmalar II’de oku →</a></p>
 </section>
 <script>
 (function(){
-  fetch("/aforozmalar-ii/").then(function(r){return r.text();}).then(function(t){
-    var d=new DOMParser().parseFromString(t,"text/html");
-    var l=[].slice.call(d.querySelectorAll("article")).filter(function(a){var m=a.querySelector(".metin");return m&&!a.querySelector("h2")&&m.textContent.trim().length<=180;});
-    if(!l.length)return;
-    var g=Math.floor((Math.floor((Date.now()+108e5)/864e5)+3)/7), a=l[g%l.length], m=a.querySelector(".metin");
-    [].slice.call(m.querySelectorAll("br")).forEach(function(b){b.replaceWith("\n");});
-    document.getElementById("gs-metin").textContent=m.textContent.trim();
-    document.getElementById("gs-bag").href="/aforozmalar-ii/#"+a.id;
+  /* Üç günde bir değişir; sırayla bir kitaptan (Aforozmalar, 2020), bir Aforozmalar II'den. */
+  var gun=Math.floor((Date.now()+108e5)/864e5), donem=Math.max(0,Math.floor(gun/3)-6933); /* 0. dönem: 12 Aralık 2026 */
+  function goster(metin,baslik,bag,bagYazi){
+    document.getElementById("gs-metin").textContent=metin;
+    var b=document.getElementById("gs-baslik");
+    if(baslik){b.textContent=baslik;b.style.display="block";}
+    var a=document.getElementById("gs-bag"); a.href=bag; a.textContent=bagYazi;
     document.getElementById("gunun-sozu").style.display="block";
-  }).catch(function(){});
+  }
+  if(donem%2===0){
+    fetch("/sozler/kitap.json").then(function(r){return r.json();}).then(function(l){
+      if(!l.length)return; var s=l[(donem/2)%l.length];
+      goster(s.m,s.b,"#kitap","Aforozmalar, 2020 · s. "+s.s+" →");
+    }).catch(function(){});
+  } else {
+    fetch("/aforozmalar-ii/").then(function(r){return r.text();}).then(function(t){
+      var d=new DOMParser().parseFromString(t,"text/html");
+      var l=[].slice.call(d.querySelectorAll("article")).filter(function(a){var m=a.querySelector(".metin");return m&&!a.querySelector("h2")&&m.textContent.trim().length<=180;});
+      if(!l.length)return;
+      var a=l[((donem-1)/2)%l.length], m=a.querySelector(".metin");
+      [].slice.call(m.querySelectorAll("br")).forEach(function(b){b.replaceWith("\n");});
+      goster(m.textContent.trim(),"","/aforozmalar-ii/#"+a.id,"Aforozmalar II’de oku →");
+    }).catch(function(){});
+  }
 })();
 </script>
 <section id="is" style="max-width: 1040px; margin: 0 auto; padding: 80px 24px; border-top: 1px solid #d6d6d2">
